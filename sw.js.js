@@ -1,6 +1,7 @@
 'use strict';
 
-const CACHE_NAME = 'two-grils-pwa-v2';
+// เปลี่ยนชื่อ CACHE_NAME ทุกครั้งที่อัปเดตไฟล์แอป เพื่อบังคับให้เบราว์เซอร์ดึงเวอร์ชันใหม่
+const CACHE_NAME = 'two-grils-pwa-v3';
 const CORE_ASSETS = [
   './two_girls_finance.html',
   './manifest.json',
