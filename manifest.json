@@ -1,13 +1,13 @@
 {
-  "name": "Two Grils (TG) — ระบบสรุปรายรับ-รายจ่าย & สร้างสรุปยอด",
-  "short_name": "Two Grils",
-  "description": "ระบบบัญชีรายรับ-รายจ่าย และสร้างภาพสรุปยอดรายเดือนสำหรับแบรนด์ Two Grils",
-  "start_url": "./two_girls_finance.html",
+  "name": "Two Girls (TG) — ระบบสรุปรายรับ-รายจ่าย & สร้างสรุปยอด",
+  "short_name": "Two Girls",
+  "description": "ระบบบัญชีรายรับ-รายจ่าย และสร้างภาพสรุปยอดรายเดือนสำหรับแบรนด์ Two Girls",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#FAF4EF",
-  "theme_color": "#3B271F",
+  "theme_color": "#3B342B",
   "icons": [
     {
       "src": "./icon.jpg",
