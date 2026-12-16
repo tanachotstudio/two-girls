@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
+
   <style>
     /* =========================================================
        1. DESIGN TOKENS & BASE STYLES (iOS / MODERN 2026 UI)
@@ -614,7 +614,6 @@
       color: var(--stone-500);
     }
 
-    /* Monthly Unified Hero Summary Card (Profit + Income/Expense Pair) */
     .monthly-summary-wrap {
       display: block;
     }
@@ -723,7 +722,6 @@
       color: var(--stone-500);
     }
 
-    /* Mobile-Only Unified Overview Hero Card (Desktop/Tablet stays 4 cards) */
     .overview-hero-mobile {
       display: none;
     }
@@ -767,7 +765,6 @@
       line-height: 1.4;
     }
 
-    /* Mobile-Only Accordion for P&L Summary (Desktop stays standard table) */
     .pl-mobile-accordion {
       display: none;
       flex-direction: column;
@@ -1195,25 +1192,6 @@
       margin: 2px 0;
     }
 
-    .mini-cat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .mini-cat-chip {
-      border-radius: 14px;
-      padding: 8px 11px;
-      border: 1px solid var(--stone-200);
-      background: rgba(255, 255, 255, 0.58);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-    }
-
-    /* Unified Horizontal Category Filter + Subtotal Strip */
     .expense-filter-strip {
       display: flex;
       align-items: stretch;
@@ -1266,7 +1244,6 @@
       white-space: nowrap;
     }
 
-    /* Compact Fintech Expense List */
     .expense-list-box {
       background: rgba(255, 255, 255, 0.68);
       backdrop-filter: blur(12px);
@@ -1360,7 +1337,6 @@
     .expense-icon-btn:hover { background: rgba(47, 43, 38, 0.09); color: var(--espresso-900); }
     .expense-icon-btn.danger:hover { background: var(--coral-50); color: var(--coral-700); }
 
-    /* Slip Upload & OCR Review Styles */
     .form-box.drag-over {
       border: 1.5px dashed var(--espresso-800);
       background: rgba(255, 255, 255, 0.85);
@@ -1597,7 +1573,6 @@
       color: var(--stone-600);
     }
 
-    /* Cloud Auth Gate & Realtime Sync Status */
     .auth-gate {
       position: fixed;
       inset: 0;
@@ -1650,20 +1625,6 @@
     .google-btn:active:not(:disabled) { transform: scale(0.97); }
     .google-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .cloud-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      color: var(--stone-700);
-      white-space: nowrap;
-    }
-
     .sync-dot {
       width: 8px;
       height: 8px;
@@ -1690,7 +1651,6 @@
       .card { padding: 16px; border-radius: 20px; }
       .kpi-card { padding: 15px 16px; border-radius: 20px; }
 
-      /* Header responsive stacking */
       .header-inner {
         flex-direction: row;
         flex-wrap: wrap;
@@ -1731,18 +1691,15 @@
         line-height: 1.25;
       }
 
-      /* Monthly toolbar responsive */
       .monthly-toolbar { padding: 14px; flex-direction: column; align-items: stretch; }
       .monthly-toolbar-left, .monthly-toolbar-right { width: 100%; }
       .monthly-toolbar-left select { flex: 1; min-width: 0 !important; }
       .monthly-toolbar-right { display: grid; grid-template-columns: 1fr 1fr; }
       .monthly-toolbar-right .btn:first-child { grid-column: 1 / -1; }
 
-      /* Mobile P&L Accordion toggle */
       .pl-desktop-table { display: none; }
       .pl-mobile-accordion { display: flex; }
 
-      /* Responsive Card-Table Transformation (No horizontal scroll!) */
       .responsive-table thead { display: none; }
       .responsive-table,
       .responsive-table tbody,
@@ -1825,7 +1782,6 @@
       .overview-kpi-desktop { display: none !important; }
       .overview-hero-mobile { display: flex !important; }
       .form-row-expense { grid-template-columns: minmax(0, 1fr); }
-      .mini-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .input, .select, .textarea { font-size: 16px; min-height: 42px; }
       .bank-amount-input { font-size: 15px; }
       .preview-stage { padding: 12px; }
@@ -1874,6 +1830,23 @@
     </div>
   </div>
 
+  <!-- =========================================================
+       ACTIVE SESSION CONFLICT MODAL (2-DEVICE GUARD)
+       ========================================================= -->
+  <div id="session-conflict-modal" class="modal-backdrop hidden" style="z-index: 95;">
+    <div class="modal-box" style="max-width: 400px; text-align: center;">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-700); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; margin: 0 auto 10px;">!</div>
+      <h3 class="card-title" style="margin-bottom: 6px;">มีอีกเครื่องกำลังใช้งานอยู่</h3>
+      <p id="session-conflict-desc" class="card-sub" style="font-size: 13px; line-height: 1.5; margin-bottom: 18px;">
+        บัญชีกลางของ Two Girls กำลังถูกใช้งานจากอีกเครื่องหนึ่ง เพื่อป้องกันข้อมูลแก้ไขชนกัน คุณต้องการทำรายการต่ออย่างไร?
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button type="button" class="btn btn-primary" onclick="takeOverActiveSession()">เข้าใช้งานแทนเครื่องนี้</button>
+        <button type="button" class="btn btn-outline" onclick="dismissSessionConflictModal()">รอ / ปิดหน้าต่างนี้ก่อน</button>
+      </div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- =======================================================
          TOP HEADER
@@ -1918,7 +1891,7 @@
             </button>
           </nav>
 
-          <!-- Quick Header Actions (Clean & Uncluttered) -->
+          <!-- Quick Header Actions -->
           <div class="header-actions">
             <button type="button" class="btn btn-primary btn-sm btn-add-month" onclick="openAddMonthModal()">
               + เพิ่มเดือน
@@ -1980,13 +1953,9 @@
              TAB 1: OVERVIEW DASHBOARD (ภาพรวมทุกเดือน)
              ===================================================== -->
         <section id="view-overview" class="section-stack">
-          <!-- Year Filter Bar -->
           <div id="overview-year-pills" class="overview-year-bar" role="tablist" aria-label="เลือกปี"></div>
-
-          <!-- 4 KPI Cards -->
           <div id="overview-kpi-grid" class="kpi-grid-4"></div>
 
-          <!-- Monthly SVG Comparison Chart + Channel Share -->
           <div class="grid-2-1">
             <div class="card">
               <div style="margin-bottom: 14px;">
@@ -2005,7 +1974,6 @@
             </div>
           </div>
 
-          <!-- 6-Category Expense Breakdown + Monthly P&L Table -->
           <div class="grid-1-2">
             <div class="card">
               <div style="margin-bottom: 14px;">
@@ -2049,7 +2017,6 @@
              TAB 2: MONTHLY LEDGER (บันทึกรายเดือน)
              ===================================================== -->
         <section id="view-monthly" class="section-stack hidden">
-          <!-- Top Control Bar -->
           <div class="card monthly-toolbar">
             <div class="monthly-toolbar-left">
               <label for="monthly-select" style="font-size: 13px; font-weight: 600; color: var(--espresso-800); white-space: nowrap;">เดือน:</label>
@@ -2066,14 +2033,10 @@
             </div>
           </div>
 
-          <!-- Unified Monthly Summary Card -->
           <div id="monthly-summary-cards" class="monthly-summary-wrap"></div>
 
-          <!-- Two-Column Ledger -->
           <div class="ledger-grid">
-            <!-- Left: Income + Bank + Note -->
             <div class="section-stack">
-              <!-- Income Card -->
               <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
                   <div>
@@ -2103,7 +2066,6 @@
                 <div id="monthly-income-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
               </div>
 
-              <!-- Bank Balance Editor & Monthly Note -->
               <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
                 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
                   <div>
@@ -2152,7 +2114,6 @@
               </div>
             </div>
 
-            <!-- Right: Expense List -->
             <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
               <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                 <div>
@@ -2162,7 +2123,6 @@
                 <span id="monthly-expense-badge" class="badge badge-coral tabular">฿0.00</span>
               </div>
 
-              <!-- Add Expense Form -->
               <form id="add-expense-form" class="form-box" onsubmit="handleAddExpense(event)" ondragover="handleSlipDragOver(event)" ondragleave="handleSlipDragLeave(event)" ondrop="handleSlipDrop(event)">
                 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                   <div style="font-size: 12px; font-weight: 600; color: var(--espresso-800);">+ เพิ่มรายจ่าย</div>
@@ -2175,7 +2135,6 @@
                   </div>
                 </div>
 
-                <!-- Slip OCR Status & Review Queue -->
                 <div id="slip-status-bar" class="hidden" style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--espresso-800); background: var(--white); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--blush-300);">
                   <span class="spinner"></span>
                   <span id="slip-status-text">กำลังอ่านข้อมูลจากสลิป...</span>
@@ -2190,11 +2149,8 @@
                 </div>
               </form>
 
-              <!-- Search & Filter Pills -->
               <input type="text" id="expense-search-input" class="input" placeholder="ค้นหารายการรายจ่าย..." oninput="renderMonthlyExpenses()" />
               <div id="expense-filter-pills" class="expense-filter-strip" role="tablist" aria-label="กรองตามหมวดหมู่"></div>
-
-              <!-- Compact Expense List -->
               <div id="monthly-expense-list" class="expense-list-box tabular"></div>
             </div>
           </div>
@@ -2205,7 +2161,6 @@
              ===================================================== -->
         <section id="view-artwork" class="hidden">
           <div class="artwork-grid">
-            <!-- Left Controls Panel -->
             <div class="card studio-controls">
               <div>
                 <h2 class="card-title">ตั้งค่า Artwork</h2>
@@ -2297,7 +2252,6 @@
               </div>
             </div>
 
-            <!-- Right Live Preview Panel -->
             <div class="preview-stage">
               <div style="width: 100%; max-width: 780px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--stone-600);">
                 <strong>พรีวิว Artwork</strong>
@@ -2317,11 +2271,11 @@
          FOOTER
          ======================================================= -->
     <footer class="footer">
-    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
-      <span>Two Grils (TG) Financial &amp; Artwork Studio — เวอร์ชั่นบันทึกหลัก (PWA)</span>
-      <span>แนะนำให้กด "สำรอง JSON" เก็บไว้หลังบันทึกจบแต่ละเดือน</span>
-    </div>
-  </footer>
+      <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+        <span>Two Grils (TG) Financial &amp; Artwork Studio — เวอร์ชั่นบันทึกหลัก (PWA)</span>
+        <span>แนะนำให้กด "สำรอง JSON" เก็บไว้หลังบันทึกจบแต่ละเดือน</span>
+      </div>
+    </footer>
   </div>
 
   <!-- =========================================================
@@ -2461,9 +2415,6 @@
     <span id="toast-message">บันทึกแล้ว</span>
   </div>
 
-  <!-- =========================================================
-       APPLICATION JAVASCRIPT (100% SELF-CONTAINED)
-       ========================================================= -->
   <script>
     'use strict';
 
@@ -2476,7 +2427,7 @@
     const LOGO_STORAGE_KEY = 'tg_finance_circle_logo_v5';
 
     // =========================================================
-    // 1B. FIREBASE CLOUD CONFIG (ใส่ค่าจาก Firebase Console เพื่อเปิดซิงค์เรียลไทม์)
+    // 1B. FIREBASE CLOUD CONFIG & 2-DEVICE ACTIVE SESSION GUARD
     // =========================================================
     const FIREBASE_CONFIG = {
       apiKey: 'AIzaSyAh3k8CB5AzjBOgyFj1XGrrzIV6WEvVSDQ',
@@ -2487,8 +2438,6 @@
       appId: '1:270995509075:web:0ccdde5bd64823dbabdba6'
     };
 
-    // รายชื่ออีเมล Google ของเจ้าของแบรนด์และคนในครอบครัวที่อนุญาต (สูงสุด 4 คน)
-    // ปล่อยว่างไว้ตอนยังไม่เชื่อม Cloud หรือกรอกเป็นตัวพิมพ์เล็กทั้งหมด เช่น 'name@gmail.com'
     const ALLOWED_EMAILS = [
       'kengzboy@gmail.com',
       'tanachot.keng@gmail.com',
@@ -2497,6 +2446,10 @@
     ];
 
     const FIRESTORE_WORKSPACE_DOC = 'workspaces/two_grils_main';
+    const SESSION_DEVICE_KEY = 'tg_active_device_id_v1';
+    const FIRESTORE_SESSION_DOC = 'workspaces/two_grils_active_session';
+    const SESSION_STALE_MS = 90 * 1000;
+    const SESSION_HEARTBEAT_MS = 30 * 1000;
 
     const cloudState = {
       enabled: false,
@@ -2507,6 +2460,14 @@
       unsubscribe: null,
       isApplyingRemote: false,
       lastUpdatedBy: ''
+    };
+
+    const sessionGuard = {
+      deviceId: '',
+      heartbeatTimer: null,
+      unsubscribe: null,
+      hasLock: false,
+      dismissedForHolder: ''
     };
 
     function isFirebaseConfigured() {
@@ -2582,7 +2543,6 @@
         cloudState.db = firebase.firestore();
         cloudState.ready = true;
 
-        // Handle redirect result (useful on iOS PWA standalone mode)
         cloudState.auth.getRedirectResult().catch(err => {
           if (err && err.message) showAuthError(err.message);
         });
@@ -2607,7 +2567,6 @@
         provider.setCustomParameters({ prompt: 'select_account' });
         await cloudState.auth.signInWithPopup(provider);
       } catch (err) {
-        // Fallback to redirect when popup is blocked (common in iOS Home Screen PWA)
         if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
           try {
             const provider = new firebase.auth.GoogleAuthProvider();
@@ -2626,6 +2585,7 @@
 
     async function signOutCloud() {
       if (!cloudState.auth) return;
+      await releaseActiveSessionLock();
       if (cloudState.unsubscribe) {
         cloudState.unsubscribe();
         cloudState.unsubscribe = null;
@@ -2638,6 +2598,11 @@
       const gate = document.getElementById('auth-gate');
       if (!user) {
         cloudState.user = null;
+        stopSessionHeartbeat();
+        if (sessionGuard.unsubscribe) {
+          sessionGuard.unsubscribe();
+          sessionGuard.unsubscribe = null;
+        }
         if (cloudState.unsubscribe) {
           cloudState.unsubscribe();
           cloudState.unsubscribe = null;
@@ -2661,6 +2626,7 @@
       const shortName = user.displayName || email.split('@')[0];
       updateCloudStatusUI('syncing', `ซิงค์: ${shortName}`);
       subscribeWorkspaceRealtime();
+      initActiveSessionGuard();
     }
 
     function subscribeWorkspaceRealtime() {
@@ -2688,7 +2654,6 @@
             cloudState.lastUpdatedBy = data.updatedBy || '';
             updateCloudStatusUI('online', `ซิงค์สด • ${shortName}`);
           } else {
-            // First time initializing Firestore workspace from current local data
             updateCloudStatusUI('online', `ซิงค์สด • ${shortName}`);
             pushStateToCloud();
           }
@@ -2721,6 +2686,147 @@
         updateCloudStatusUI('offline', 'บันทึก Cloud ไม่สำเร็จ');
         showToast('บันทึกขึ้น Cloud ไม่สำเร็จ (บันทึกไว้ในเครื่องแล้ว)');
       }
+    }
+
+    function getOrCreateDeviceId() {
+      if (sessionGuard.deviceId) return sessionGuard.deviceId;
+      try {
+        const saved = window.localStorage ? localStorage.getItem(SESSION_DEVICE_KEY) : '';
+        if (saved) {
+          sessionGuard.deviceId = saved;
+          return saved;
+        }
+        const generated = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+        if (window.localStorage) localStorage.setItem(SESSION_DEVICE_KEY, generated);
+        sessionGuard.deviceId = generated;
+        return generated;
+      } catch (_) {
+        sessionGuard.deviceId = 'dev_mem_' + Math.random().toString(36).slice(2, 10);
+        return sessionGuard.deviceId;
+      }
+    }
+
+    function showSessionConflictModal(holderName) {
+      const modal = document.getElementById('session-conflict-modal');
+      const desc = document.getElementById('session-conflict-desc');
+      if (desc) {
+        desc.textContent = holderName
+          ? `ขณะนี้ "${holderName}" กำลังใช้งานบัญชี Two Girls อยู่ในอีกเครื่องหนึ่ง หากเข้าใช้งานต่อพร้อมกันอาจทำให้ข้อมูลทับกัน`
+          : 'ขณะนี้มีอีกเครื่องกำลังใช้งานบัญชี Two Girls อยู่ หากเข้าใช้งานต่อพร้อมกันอาจทำให้ข้อมูลทับกัน';
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function dismissSessionConflictModal() {
+      const modal = document.getElementById('session-conflict-modal');
+      if (modal) modal.classList.add('hidden');
+      sessionGuard.dismissedForHolder = 'dismissed';
+    }
+
+    async function claimActiveSessionLock() {
+      if (!cloudState.db || !cloudState.user) return;
+      const devId = getOrCreateDeviceId();
+      const shortName = cloudState.user.displayName || (cloudState.user.email || '').split('@')[0];
+      sessionGuard.hasLock = true;
+      sessionGuard.dismissedForHolder = '';
+      dismissSessionConflictModal();
+
+      try {
+        await cloudState.db.doc(FIRESTORE_SESSION_DOC).set({
+          activeDeviceId: devId,
+          holderName: shortName,
+          holderEmail: cloudState.user.email || '',
+          lastActiveAt: Date.now(),
+          updatedAtIso: new Date().toISOString()
+        }, { merge: true });
+      } catch (_) {}
+    }
+
+    async function takeOverActiveSession() {
+      await claimActiveSessionLock();
+      showToast('สลับมาใช้งานบนเครื่องนี้แล้ว');
+    }
+
+    function startSessionHeartbeat() {
+      stopSessionHeartbeat();
+      sessionGuard.heartbeatTimer = setInterval(() => {
+        if (sessionGuard.hasLock && cloudState.db && cloudState.user) {
+          claimActiveSessionLock();
+        }
+      }, SESSION_HEARTBEAT_MS);
+    }
+
+    function stopSessionHeartbeat() {
+      if (sessionGuard.heartbeatTimer) {
+        clearInterval(sessionGuard.heartbeatTimer);
+        sessionGuard.heartbeatTimer = null;
+      }
+    }
+
+    async function releaseActiveSessionLock() {
+      stopSessionHeartbeat();
+      const devId = getOrCreateDeviceId();
+      sessionGuard.hasLock = false;
+      dismissSessionConflictModal();
+      if (!cloudState.db || !cloudState.user) return;
+      try {
+        const snap = await cloudState.db.doc(FIRESTORE_SESSION_DOC).get();
+        if (snap.exists && snap.data()?.activeDeviceId === devId) {
+          await cloudState.db.doc(FIRESTORE_SESSION_DOC).delete();
+        }
+      } catch (_) {}
+    }
+
+    function initActiveSessionGuard() {
+      if (!cloudState.db || !cloudState.user) return;
+      if (sessionGuard.unsubscribe) {
+        sessionGuard.unsubscribe();
+        sessionGuard.unsubscribe = null;
+      }
+
+      const devId = getOrCreateDeviceId();
+      const docRef = cloudState.db.doc(FIRESTORE_SESSION_DOC);
+
+      docRef.get().then(snap => {
+        const now = Date.now();
+        const data = snap.exists ? (snap.data() || {}) : null;
+        const activeOther = data
+          && data.activeDeviceId
+          && data.activeDeviceId !== devId
+          && (now - Number(data.lastActiveAt || 0)) < SESSION_STALE_MS;
+
+        if (activeOther) {
+          sessionGuard.hasLock = false;
+          if (sessionGuard.dismissedForHolder !== data.activeDeviceId) {
+            showSessionConflictModal(data.holderName || data.holderEmail || '');
+          }
+        } else {
+          claimActiveSessionLock();
+        }
+        startSessionHeartbeat();
+      }).catch(() => {
+        claimActiveSessionLock();
+        startSessionHeartbeat();
+      });
+
+      sessionGuard.unsubscribe = docRef.onSnapshot(snap => {
+        if (!snap.exists || !cloudState.user) return;
+        const data = snap.data() || {};
+        const now = Date.now();
+        const isOtherActive = data.activeDeviceId
+          && data.activeDeviceId !== devId
+          && (now - Number(data.lastActiveAt || 0)) < SESSION_STALE_MS;
+
+        if (isOtherActive) {
+          sessionGuard.hasLock = false;
+          if (sessionGuard.dismissedForHolder !== data.activeDeviceId) {
+            showSessionConflictModal(data.holderName || data.holderEmail || '');
+          }
+        } else if (data.activeDeviceId === devId) {
+          sessionGuard.hasLock = true;
+          dismissSessionConflictModal();
+        }
+      });
     }
 
     const THAI_MONTHS = {
@@ -2854,9 +2960,9 @@
       selectedMonthId: null,
       overviewYearFilter: 'ALL',
       categoryFilter: 'ทั้งหมด',
-      artworkTheme: 'signature', // 'signature' | 'clean' | 'dark'
-      artworkLayout: 'summary',  // 'summary' | 'full'
-      logoSize: 'md',            // 'sm' | 'md' | 'lg'
+      artworkTheme: 'signature',
+      artworkLayout: 'summary',
+      logoSize: 'md',
       customLogoUrl: null,
       customLogoImg: null
     };
@@ -2919,7 +3025,6 @@
             state.months = baseline;
           }
 
-          // Recover any earlier month snapshots stored under older/alternate keys
           const existingIds = new Set(state.months.map(m => m.id));
           for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
@@ -2945,9 +3050,7 @@
             safeSaveState('');
           }
         }
-      } catch (e) {
-        // Never crash on sandboxed storage
-      }
+      } catch (e) {}
 
       if (!state.months.length) {
         state.months = baseline;
@@ -2966,7 +3069,6 @@
         if (window.localStorage) {
           const serialized = JSON.stringify(state.months);
           localStorage.setItem(STORAGE_KEY, serialized);
-          // Keep a rolling snapshot for quick recovery if needed
           localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify({
             savedAt: new Date().toISOString(),
             months: state.months
@@ -2976,9 +3078,7 @@
             updateBackupIndicator(true);
           }
         }
-      } catch (e) {
-        // Ignore quota or sandbox errors
-      }
+      } catch (e) {}
       if (!skipCloud) {
         pushStateToCloud();
       }
@@ -3043,9 +3143,7 @@
         if (saved && saved.startsWith('data:image/')) {
           setCustomLogoDataUrl(saved, false);
         }
-      } catch (e) {
-        // Ignore
-      }
+      } catch (e) {}
     }
 
     function setCustomLogoDataUrl(dataUrl, persist = true) {
@@ -3298,7 +3396,6 @@
       const grandFlow = grandInc + grandExp;
       const grandIncSharePct = grandFlow > 0 ? Math.min(100, Math.max(0, (grandInc / grandFlow) * 100)) : 50;
 
-      // 4 KPI Cards (Desktop/Tablet) + Unified Hero Card (Mobile <= 640px)
       document.getElementById('overview-kpi-grid').innerHTML = `
         <div class="kpi-card overview-kpi-desktop">
           <div class="kpi-label"><span>รายรับรวม</span><span class="badge badge-emerald">${filteredMonths.length} เดือน</span></div>
@@ -3372,10 +3469,8 @@
         </div>
       `;
 
-      // SVG Monthly Comparison Chart
       renderMonthlySVGChart(filteredMonths);
 
-      // Channel Breakdown Bars
       const chEntries = Object.entries(grandCh).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
       document.getElementById('overview-channel-bars').innerHTML = chEntries.map(([ch, val]) => {
         const pct = grandInc > 0 ? (val / grandInc) * 100 : 0;
@@ -3390,7 +3485,6 @@
           </div>`;
       }).join('') || '<div class="text-muted" style="text-align:center; padding:16px;">ไม่มีข้อมูลรายรับ</div>';
 
-      // 6-Category Expense Breakdown Bars
       const catEntries = EXPENSE_CATEGORIES.map(c => ({ ...c, val: grandCat[c.key] || 0 }))
         .filter(c => c.val > 0)
         .sort((a, b) => b.val - a.val);
@@ -3407,7 +3501,6 @@
           </div>`;
       }).join('') || '<div class="text-muted" style="text-align:center; padding:16px;">ไม่มีข้อมูลรายจ่าย</div>';
 
-      // Monthly P&L Table
       document.getElementById('overview-pl-tbody').innerHTML = filteredMonths.map(m => {
         const st = calcStats(m);
         const isPos = st.netProfit >= 0;
@@ -3436,7 +3529,6 @@
           <td class="td-empty-spacer"></td>
         </tr>`;
 
-      // Mobile-only P&L Accordion (1 compact row per month, tap to expand)
       const plAccEl = document.getElementById('overview-pl-accordion');
       if (plAccEl) {
         const totalLabel = state.overviewYearFilter === 'ALL' ? 'รวมทั้งหมด' : `รวมปี ${esc(state.overviewYearFilter)}`;
@@ -3677,7 +3769,6 @@
       document.getElementById('monthly-expense-badge').textContent = fmtTHB(st.totalExpense);
       document.getElementById('monthly-expense-count').textContent = `ทั้งหมด ${expenses.length} รายการ`;
 
-      // Unified horizontal category filter + subtotal chips (no duplicate rows, no truncated labels)
       const activeCats = EXPENSE_CATEGORIES
         .map(c => ({ ...c, amount: st.byCategory[c.key].amount, count: st.byCategory[c.key].count }))
         .filter(c => c.amount > 0 || state.categoryFilter === c.key)
@@ -3701,7 +3792,6 @@
         stripEl.innerHTML = allChip + catChips;
       }
 
-      // Filtered compact list
       const q = (document.getElementById('expense-search-input').value || '').trim().toLowerCase();
       const filtered = expenses
         .map((ex, idx) => ({ ...ex, idx }))
@@ -3801,7 +3891,6 @@
       renderArtworkCanvas();
     }
 
-    // Canvas drawing helpers
     function drawRoundRect(ctx, x, y, w, h, r) {
       const radius = Math.min(r, w / 2, h / 2);
       ctx.beginPath();
@@ -3856,25 +3945,23 @@
       const padX = 72;
       const innerW = W - padX * 2;
 
-      // Dynamic height calculation so nothing is ever clipped
-      let calcH = 220; // Header
-      calcH += 44 + 210; // 3 KPI Cards
-      calcH += 36 + 100 + Math.max(1, incomeItems.length) * (showBars ? 76 : 52); // Section 1: Income
-      calcH += 36 + 110 + (showBars && expenseCats.length ? 36 : 0) + Math.max(1, expenseCats.length) * (showBars ? 72 : 52); // Section 2: 6 Categories
-      if (showBank) calcH += 36 + 200; // Section 3: Bank
+      let calcH = 220;
+      calcH += 44 + 210;
+      calcH += 36 + 100 + Math.max(1, incomeItems.length) * (showBars ? 76 : 52);
+      calcH += 36 + 110 + (showBars && expenseCats.length ? 36 : 0) + Math.max(1, expenseCats.length) * (showBars ? 72 : 52);
+      if (showBank) calcH += 36 + 200;
       if (state.artworkLayout === 'full' && expenseCats.length) {
         let itemRows = 0;
         expenseCats.forEach(c => { itemRows += 1 + c.items.length; });
         calcH += 36 + 96 + itemRows * 46 + expenseCats.length * 22;
       }
       if (noteText) calcH += 110;
-      calcH += 110; // Footer
+      calcH += 110;
 
       canvas.width = W;
       canvas.height = calcH;
       document.getElementById('artwork-canvas-dim').textContent = `${W} × ${calcH} px`;
 
-      // Theme palette
       const themes = {
         signature: {
           bg: '#FAF7F5', headerBg: '#3B342B', headerText: '#FFFFFF', headerSub: '#E8BBD0',
@@ -3895,11 +3982,9 @@
       const t = themes[state.artworkTheme] || themes.signature;
       const font = "'Prompt', 'Sarabun', sans-serif";
 
-      // 1. Background
       ctx.fillStyle = t.bg;
       ctx.fillRect(0, 0, W, calcH);
 
-      // 2. Header Band
       const headerH = 210;
       ctx.fillStyle = t.headerBg;
       ctx.fillRect(0, 0, W, headerH);
@@ -3959,7 +4044,6 @@
       ctx.font = `600 24px ${font}`;
       ctx.fillText(todayStr, W - padX, 128);
 
-      // 3. Three Hero KPI Cards
       let y = headerH + 44;
       const kpiGap = 28;
       const kpiW = (innerW - kpiGap * 2) / 3;
@@ -4010,7 +4094,6 @@
         ctx.strokeStyle = k.border;
         ctx.stroke();
 
-        // Top accent bar
         drawRoundRect(ctx, kx + 24, y + 18, 64, 7, 4);
         ctx.fillStyle = k.accent;
         ctx.fill();
@@ -4031,7 +4114,6 @@
 
       y += kpiH + 36;
 
-      // 4. Section 1: Income by Channel
       const sec1H = 92 + Math.max(1, incomeItems.length) * (showBars ? 76 : 52);
       drawRoundRect(ctx, padX, y, innerW, sec1H, 24);
       ctx.fillStyle = t.cardBg;
@@ -4087,7 +4169,6 @@
 
       y += sec1H + 36;
 
-      // 5. Section 2: 6-Category Expense Breakdown
       const sec2H = 98 + (showBars && expenseCats.length ? 36 : 0) + Math.max(1, expenseCats.length) * (showBars ? 72 : 52);
       drawRoundRect(ctx, padX, y, innerW, sec2H, 24);
       ctx.fillStyle = t.cardBg;
@@ -4159,7 +4240,6 @@
 
       y += sec2H + 36;
 
-      // 6. Section 3: Bank Balances (Optional)
       if (showBank) {
         const sec3H = 195;
         drawRoundRect(ctx, padX, y, innerW, sec3H, 24);
@@ -4199,7 +4279,6 @@
         y += sec3H + 36;
       }
 
-      // 7. Section 4: Itemized Breakdown (Full Mode)
       if (state.artworkLayout === 'full' && expenseCats.length) {
         let itemRows = 0;
         expenseCats.forEach(c => { itemRows += 1 + c.items.length; });
@@ -4256,7 +4335,6 @@
         y += sec4H + 36;
       }
 
-      // 8. Monthly Note (Optional)
       if (noteText) {
         drawRoundRect(ctx, padX, y, innerW, 84, 16);
         ctx.fillStyle = t.cardBg;
@@ -4273,7 +4351,6 @@
         y += 108;
       }
 
-      // 9. Footer
       ctx.fillStyle = t.footerBg;
       ctx.fillRect(0, calcH - 86, W, 86);
       ctx.textAlign = 'left';
@@ -4320,7 +4397,6 @@
         ? `${shareTitle}\nรายรับ: ${fmtTHB(st.totalIncome)}\nรายจ่าย: ${fmtTHB(st.totalExpense)}\nกำไรสุทธิ: ${st.netProfit >= 0 ? '+' : ''}${fmtTHB(st.netProfit)}`
         : shareTitle;
 
-      // Copy summary text safely as a convenience fallback inside restricted iframes
       try {
         const ta = document.createElement('textarea');
         ta.value = summaryText;
@@ -4330,9 +4406,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-      } catch (e) {
-        // Ignore clipboard errors in sandboxed frames
-      }
+      } catch (e) {}
 
       canvas.toBlob(async blob => {
         if (!blob) {
@@ -4340,7 +4414,6 @@
           return;
         }
 
-        // 1. Attempt Web Share API with image file when supported
         if (navigator.share && typeof File !== 'undefined') {
           try {
             const file = new File([blob], fileName, { type: 'image/jpeg' });
@@ -4354,7 +4427,6 @@
           }
         }
 
-        // 2. Fallback inside iframe / desktop browsers: download JPG directly & open LINE message link
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -4368,9 +4440,7 @@
         try {
           const lineUrl = 'https://line.me/R/msg/text/?' + encodeURIComponent(summaryText);
           window.open(lineUrl, '_blank', 'noopener,noreferrer');
-        } catch (e) {
-          // Ignore popup blocker
-        }
+        } catch (e) {}
 
         showToast('ดาวน์โหลดรูป JPG และก๊อปข้อความสรุปไว้ให้แล้ว (แนบรูปส่ง LINE ได้ทันที)');
       }, 'image/jpeg', 0.92);
@@ -4539,15 +4609,12 @@
       try {
         const mem = loadCategoryMemory();
         mem[cleanName] = category;
-        // Keep up to 200 most recent mappings
         const keys = Object.keys(mem);
         if (keys.length > 200) delete mem[keys[0]];
         if (window.localStorage) {
           localStorage.setItem(CATEGORY_MEMORY_KEY, JSON.stringify(mem));
         }
-      } catch (e) {
-        // Ignore storage errors
-      }
+      } catch (e) {}
     }
 
     function loadTesseractLazily() {
@@ -4573,7 +4640,6 @@
       const s = String(text || '').trim().toLowerCase();
       if (!s) return 'การตลาดและอื่นๆ';
 
-      // 1. Check learned user mappings first
       const mem = loadCategoryMemory();
       if (mem[s] && CATEGORY_MAP[mem[s]]) return mem[s];
       for (const [savedPhrase, savedCat] of Object.entries(mem)) {
@@ -4582,7 +4648,6 @@
         }
       }
 
-      // 2. Check historical expenses across all saved months
       for (let i = state.months.length - 1; i >= 0; i--) {
         const exList = state.months[i].expenses || [];
         for (const ex of exList) {
@@ -4593,7 +4658,6 @@
         }
       }
 
-      // 3. Keyword rules tailored to Two Girls (TG)
       const rules = [
         {
           category: 'ค่าแรงและเงินเดือน',
@@ -4638,7 +4702,6 @@
           const img = new Image();
           img.onerror = () => reject(new Error('ไฟล์รูปภาพไม่ถูกต้อง'));
           img.onload = () => {
-            // Upscale to crisp resolution so small Thai vowels/tones & gray labels stay legible
             const targetW = Math.min(2000, Math.max(1400, img.width));
             const scale = targetW / img.width;
             const targetH = Math.round(img.height * scale);
@@ -4656,7 +4719,6 @@
               const d = imgData.data;
               const pixelCount = d.length / 4;
 
-              // Measure average luminance & histogram to adapt to watermarks or dark-mode slips
               const hist = new Uint32Array(256);
               let sumLuma = 0;
               for (let i = 0; i < d.length; i += 4) {
@@ -4666,7 +4728,6 @@
               }
               const isDarkSlip = (sumLuma / pixelCount) < 115;
 
-              // Find 85th percentile background brightness (after dark-mode inversion if needed)
               let acc = 0;
               let bgLevel = 240;
               const target85 = pixelCount * 0.85;
@@ -4690,7 +4751,7 @@
 
                 let adj;
                 if (gray >= whiteClip) {
-                  adj = 255; // Cleanly remove light background watermarks
+                  adj = 255;
                 } else {
                   const norm = Math.min(1, Math.max(0, (gray - 25) / span));
                   adj = Math.round(Math.pow(norm, 1.3) * 255);
@@ -4698,9 +4759,7 @@
                 d[i] = d[i + 1] = d[i + 2] = adj;
               }
               ctx.putImageData(imgData, 0, 0);
-            } catch (err) {
-              // Fallback to unadjusted canvas if pixel read is restricted
-            }
+            } catch (err) {}
 
             resolve({
               thumbUrl,
@@ -4715,14 +4774,12 @@
 
     function formatCleanThaiLine(str) {
       let s = String(str || '')
-        .replace(/\u25CC/g, '') // Remove Unicode dotted circle (◌) if emitted by OCR
-        // Remove phantom OCR "0" / "o" / "°" inserted between Thai combining marks and Thai letters (e.g. "ช่ 0 วยจํ 0 า" -> "ช่วยจำ")
+        .replace(/\u25CC/g, '')
         .replace(/([\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])\s*[0oO°]\s*([\u0E01-\u0E4E])/g, '$1$2')
         .replace(/([\u0E01-\u0E2E])\s*[0°]\s*([\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])/g, '$1$2')
-        .replace(/\u0E4D\s*\u0E32/g, '\u0E33') // Combine split nikahita + sara aa into sara am (ำ)
-        .replace(/\s+([\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])/g, '$1'); // Attach combining vowels/tones
+        .replace(/\u0E4D\s*\u0E32/g, '\u0E33')
+        .replace(/\s+([\u0E31\u0E34-\u0E3A\u0E47-\u0E4E])/g, '$1');
 
-      // Collapse unwanted spaces between Thai characters (e.g. "ชํา ร ะ เง ิ น" -> "ชำระเงิน")
       let prev = '';
       while (s !== prev) {
         prev = s;
@@ -4731,7 +4788,6 @@
           .replace(/([\u0E01-\u0E4E])\s+([\u0E01-\u0E4E])/g, '$1$2');
       }
 
-      // Clean spaces around dots & colons in Thai abbreviations (e.g. "ธ . กสิกรไทย" -> "ธ.กสิกรไทย")
       s = s
         .replace(/([\u0E01-\u0E4E])\s*\.\s*([\u0E01-\u0E4E])/g, '$1.$2')
         .replace(/([\u0E01-\u0E4E])\s+\./g, '$1.')
@@ -4748,17 +4804,14 @@
         .toLowerCase();
     }
 
-    // Fuzzy matcher for "บันทึกช่วยจำ" / "บันทึกความจำ" / "หมายเหตุ" / "บันทึก:" (handles common Thai OCR typos)
     const MEMO_LABEL_NORM_REGEX = /(?:[บป][ั่้]?น[ทหพฑ]?[ึิืี]?[กถภด]?.{0,4}(?:ความ|[ชซข][่้]?วย)จ|[บป][ั่้]?น[ทหพฑ]?[ึิืี]?[กถภด](?:เพิ่มเติม|รายการ|ช่วย|ความ)|ความจ[ำา่้\u0E4D]?|[ชซข][่้]?วยจ[ำา่้\u0E4D]?|หมายเหตุ|memo|note|remark)/i;
 
     function isMemoLabelNormalized(normStr) {
       if (!normStr) return false;
       if (MEMO_LABEL_NORM_REGEX.test(normStr)) return true;
-      // Match standalone "บันทึก:" or "บันทึก" at start of a label
       return /^[บป][ั่้]?น[ทหพฑ][ึิืี]?[กถภ][:：\-]?/.test(normStr);
     }
 
-    // Strict detector for slip metadata, reference IDs (e.g. 016312153638BQRO5177), and QR verify text (e.g. ดรวจสอบสิปออกกอว)
     const SLIP_STOP_NORM_REGEX = /(?:จำนวนเงิน|จำนวน|จานวน|ค่าธรรมเนียม|ธรรมเนียม|เลขที่รายการ|เลขที่อ้างอิง|เลขที่|รหัสอ้างอิง|รหัสรายการ|รหัส|สแกน|แสกน|[ตดค]รวจสอบ|รวจสอบ|สลิป|สิป|คิวอาร์|วันที่|เวลา|จากบัญชี|ไปยัง|เข้าบัญชี|บัญชีผู้รับ|พร้อมเพย์|ธนาคาร|ธ\.|กสิกร|กรุงศรี|ไทยพาณิชย์|กรุงไทย|กรุงเทพ|ออมสิน|ทีทีบี|สำเร็จ|โอนเงินสำเร็จ|ชำระเงินสำเร็จ|ทำรายการสำเร็จ|หมายเลขอ้างอิง|รหัสผู้รับ|ผู้รับเงิน|ผู้โอน|ยอดคงเหลือ|คงเหลือ|amount|fee|ref|scan|verify|powered|promptpay|biller|kbank|kplus|krungsri|krungthai|scb|bbl|ktb|ttb|gsb)/i;
     const SLIP_REF_CODE_REGEX = /(?:\d{8,}|(?!(?:thb|baht)\d)(?=[a-z0-9]{10,})(?=.*\d)(?=.*[a-z]))/i;
 
@@ -4812,7 +4865,6 @@
 
       if (!words.length) return { rows: [], maxX: 0 };
 
-      // Group words into horizontal rows by vertical center (cy)
       words.sort((a, b) => a.cy - b.cy || a.x0 - b.x0);
       const rows = [];
       words.forEach(w => {
@@ -4849,16 +4901,13 @@
         .replace(/^[:：\-–—•.|[\]()\s]+/, '')
         .replace(/[|[\]~°©®]+$/g, '');
 
-      // Strip any residual memo label prefix that may leak through OCR glitches (e.g. "ช่วยจำ", "ความจำ")
       s = s.replace(/^(?:[บป][ั่้]?น[ทหพฑ]?[ึิืี]?[กถภด]?.{0,3})?(?:[ชซข][่้]?วย|ความ)จ[ำา่้\u0E4D]?\s*[:：\-]?\s*/i, '');
 
-      // Remove embedded reference codes or trailing verify-slip QR noise if stuck on the same line
       s = s
         .replace(/(?:สแกน|แสกน)?(?:[ตดค]รวจสอบ|รวจสอบ|สลิป|สิป).*$/i, '')
         .replace(/\b(?=[A-Za-z0-9]{10,}\b)(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9]+\b/g, '')
         .replace(/\b\d{8,}\b/g, '');
 
-      // Strip stray leading Thai trailing-vowels/tone marks/sara am (e.g. leftover "ำ" from "บันทึกช่วยจำ")
       s = s.replace(/^[\u0E30-\u0E3A\u0E47-\u0E4E:：\-–—\s]+/, '');
       s = s.replace(/\s+/g, ' ').trim();
 
@@ -4884,11 +4933,8 @@
       const filterNonQRWords = words => (words || []).filter(w => {
         const t = String(w.text || '').trim();
         if (!t) return false;
-        // Always keep any token containing Thai characters
         if (/[\u0E01-\u0E4E]/.test(t)) return true;
-        // Drop long reference codes
         if (SLIP_REF_CODE_REGEX.test(t)) return false;
-        // Drop isolated symbols/garbage near far-right QR zone
         if (maxX > 0 && w.x0 > maxX * 0.72 && !/[a-zA-Z0-9]{2,}/.test(t)) return false;
         if (/^[|\\/~`^°©®•·_=\[\]{}]+$/.test(t)) return false;
         return true;
@@ -4914,7 +4960,6 @@
 
       let memo = '';
 
-      // 1A. Spatial row extraction (2D Bounding-Box Zone: supports top, centered, or bottom-aligned 2-3 line memos)
       if (rows.length) {
         for (let rIdx = 0; rIdx < rows.length; rIdx++) {
           const row = rows[rIdx];
@@ -4923,12 +4968,11 @@
             continue;
           }
 
-          // Locate exact label word bounds on the label row
           const labelStartX = row.words[0]?.x0 || 0;
           const labelH = row.maxH || 24;
           let labelEndIdx = -1;
           let accRaw = '';
-          const labelCompleteRegex = /(?:[บป][ั่้]?น[ทหพฑ]?[ึิืี]?[กถภด]?.{0,4}(?:ความ|[ชซข][่้]?วย)จ[ำา่้\u0E4D]|[บป][ั่้]?น[ทหพฑ]?[ึิืี]?[กถภด](?:เพิ่มเติม|รายการ)|ความจ[ำา่้\u0E4D]|[ชซข][่้]?วยจ[ำา่้\u0E4D]|หมายเหตุ|memo|note|remark)/i;
+          const labelCompleteRegex = /(?:[บป][ั่้]?น[ทหพฑ]?[ึิืี]?[กถภด]?.{0,4}(?:ความ|[ชซข][่้]?วย)จ[ำา่้\u0E4D]|[บป][ั่้]?น[ทหพฑ]?[ึิืี]?[กถภด](?:เพิ่มเติม|รายการ)|ความจ[ำา่้\u0E4D]|[ชซข][่้]?วยจ[ำา่้\u0E4D]?|หมายเหตุ|memo|note|remark)/i;
 
           for (let wi = 0; wi < row.words.length; wi++) {
             accRaw += (accRaw ? ' ' : '') + row.words[wi].text;
@@ -4939,7 +4983,6 @@
             }
           }
 
-          // Consume trailing sara aa / stray 0 / colon tokens belonging to the label (e.g. "จํ" + "0" + "า" + ":")
           while (labelEndIdx + 1 < row.words.length) {
             const nxt = row.words[labelEndIdx + 1];
             const prev = row.words[labelEndIdx];
@@ -4953,7 +4996,6 @@
           }
           const labelEndX = labelEndIdx >= 0 ? row.words[labelEndIdx].x1 : 0;
 
-          // Step 1: Extract memo text on the SAME row as the label
           const filteredRowWords = filterNonQRWords(row.words);
           const cleanedRowText = formatCleanThaiLine(filteredRowWords.map(w => w.text).join(' '));
           let sameRowMemo = stripMemoLabelFromLine(cleanedRowText);
@@ -4965,10 +5007,8 @@
             sameRowMemo = cleanExtractedMemo(rightWords.map(w => w.text).join(' '));
           }
 
-          // Right-column threshold: allow long wrapped lines that start right of the label's left margin
           const rightColMinX = Math.max(labelStartX + 35, maxX * 0.20);
 
-          // Step 2: Collect up to 3 continuation lines BELOW the label row
           const belowLines = [];
           let lastBottomCy = row.cy;
           let memoStartsAtRight = Boolean(sameRowMemo);
@@ -5002,8 +5042,6 @@
             if (isIndentedRight) memoStartsAtRight = true;
           }
 
-          // Step 3: Collect up to 2 lines ABOVE the label row when memo is vertically centered or bottom-aligned
-          // (Only runs when there is memo text on the label row OR immediately below it, preventing false grabs on empty slips)
           const aboveLines = [];
           if ((sameRowMemo || belowLines.length > 0) && rIdx > 0) {
             let lastTopCy = row.cy;
@@ -5018,7 +5056,6 @@
               const prevWords = filterNonQRWords(prevRow.words);
               if (!prevWords.length) break;
 
-              // Must be positioned in the right-side memo column (not a left-column slip field label)
               const prevFirstX = prevWords[0].x0 || 0;
               if (prevFirstX < rightColMinX) break;
 
@@ -5030,7 +5067,6 @@
             }
           }
 
-          // Combine all captured lines in strict top-to-bottom order
           const allMemoLines = [...aboveLines];
           if (sameRowMemo) allMemoLines.push(sameRowMemo);
           allMemoLines.push(...belowLines);
@@ -5045,7 +5081,6 @@
         }
       }
 
-      // 1B. Plain text line fallback (strict: only same line + valid continuation lines below; never grabs line above)
       if (!memo) {
         for (let i = 0; i < textLines.length; i++) {
           const normLine = normalizeThaiOCR(textLines[i]);
@@ -5066,15 +5101,12 @@
         }
       }
 
-      // 2. Extract "จำนวนเงิน" (Amount -> ราคา บาท)
       const sanitizeAmountLine = rawLine => {
         let s = String(rawLine || '');
-        // Separate currency prefix from digits (e.g. "THB25000.00" -> "THB 25000.00") before ref-code cleanup
         s = s
           .replace(/(thb|baht|฿)(\d)/gi, '$1 $2')
           .replace(/(\d)(บาท|บาก|มาท|บ\.|thb|฿)/gi, '$1 $2');
 
-        // Remove ref codes (10+ alphanumeric, never THB), masked account numbers, and timestamps
         s = s
           .replace(/\b(?!(?:thb|baht)\b)(?=[A-Za-z0-9]{10,}\b)(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9]+\b/gi, ' ')
           .replace(/\b\d{8,}\b/g, ' ')
@@ -5082,7 +5114,6 @@
           .replace(/\b[xX*]{2,}[-xX*\d]*\b/g, ' ')
           .replace(/\b\d{1,2}\s*:\s*\d{2}(?:\s*:\s*\d{2})?\b/g, ' ');
 
-        // Fix common OCR digit confusions inside numbers (O/o -> 0, l/I -> 1 when adjacent to digits)
         s = s
           .replace(/\.([0Oo]\s*[0Oo])(?!\d)/g, '.00')
           .replace(/(\d)[Oo](?=[\d.,\s])/g, '$10')
@@ -5090,7 +5121,6 @@
           .replace(/(\d)[lI](?=[\d.,])/g, '$11')
           .replace(/([\d.,])[lI](?=\d)/g, '$11');
 
-        // Collapse spaces inside decimal digits, around commas, and around dots (e.g. "1 000 . 0 0" -> "1,000.00")
         let prev = '';
         while (s !== prev) {
           prev = s;
@@ -5114,14 +5144,12 @@
       const extractAmountFromLine = (rawLine, mode = 'any') => {
         const cleaned = sanitizeAmountLine(rawLine);
 
-        // Priority A: Check ALL decimal amounts on the line (skip 0.00 so fee never masks real amount)
         const decMatches = cleaned.match(/(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})(?!\d)/g) || [];
         for (const m of decMatches) {
           const v = parseValidAmount(m);
           if (v > 0) return v;
         }
 
-        // Priority B: Currency-tagged amount (e.g. "1,000 บาท", "฿ 440", "500 THB")
         const curAfterRegex = /(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*(?:บาท|บาก|มาท|บ\.|thb|฿)/gi;
         let mCur;
         while ((mCur = curAfterRegex.exec(cleaned)) !== null) {
@@ -5136,14 +5164,12 @@
 
         if (mode === 'strict') return 0;
 
-        // Priority C: Comma-formatted integer (e.g. 1,000 or 20,000)
         const commaMatches = cleaned.match(/\b(\d{1,3}(?:,\d{3})+)\b/g) || [];
         for (const m of commaMatches) {
           const v = parseValidAmount(m);
           if (v > 0) return v;
         }
 
-        // Priority D: Plain integer on a labeled amount line (e.g. "จำนวน: 440")
         if (mode === 'labeled') {
           const intMatches = cleaned.match(/(?:^|\s)(\d{2,7})(?=\s|$)/g) || [];
           for (const m of intMatches) {
@@ -5159,7 +5185,6 @@
         const ignoreAmountRegex = /(?:ค่าธรรมเนียม|ธรรมเนียม|fee|คงเหลือ|balance)/i;
         const currencyHintRegex = /(?:บาท|บาก|มาท|บ\.|thb|฿)/i;
 
-        // Pass 1: Look near "จำนวนเงิน / จำนวน / ยอดโอน" (same line, +1, +2, or -1)
         for (let i = 0; i < linesList.length; i++) {
           let line = linesList[i];
           if (!amountLabelRegex.test(line)) continue;
@@ -5180,7 +5205,6 @@
           }
         }
 
-        // Pass 2: Any non-fee line with currency unit ("บาท", "THB", "฿")
         for (const line of linesList) {
           if (ignoreAmountRegex.test(line)) continue;
           if (currencyHintRegex.test(line)) {
@@ -5189,7 +5213,6 @@
           }
         }
 
-        // Pass 3: Fallback to primary decimal or comma-formatted amount on any non-fee line
         for (const line of linesList) {
           if (ignoreAmountRegex.test(line)) continue;
           const v = extractAmountFromLine(line, 'any');
@@ -5201,12 +5224,10 @@
       const spatialLines = rows.map(r => r.text);
       let amount = spatialLines.length ? findAmountInLines(spatialLines) : 0;
 
-      // Pass 4: Fallback to raw text lines if spatial row grouping missed the amount
       if (!amount && textLines.length) {
         amount = findAmountInLines(textLines);
       }
 
-      // Pass 5: Fallback to largest-font numeric row (for slips with huge stylized bold amounts)
       if (!amount && rows.length) {
         const ignoreAmountRegex = /(?:ค่าธรรมเนียม|ธรรมเนียม|fee|คงเหลือ|balance|เลขที่|รหัส)/i;
         const sortedByHeight = [...rows].sort((a, b) => (b.maxH || 0) - (a.maxH || 0));
@@ -5274,7 +5295,6 @@
         for (let i = 0; i < files.length; i++) {
           if (statusText) statusText.textContent = `กำลังอ่านสลิปที่ ${i + 1} จาก ${files.length} ใบ...`;
           const { thumbUrl, ocrDataUrl } = await preprocessSlipImage(files[i]);
-          // IMPORTANT: Request { blocks: true } in Tesseract.js v5 so word bounding boxes are returned
           const result = await worker.recognize(ocrDataUrl, {}, { blocks: true });
           const parsed = parseThaiSlipData(result?.data || {});
 
