@@ -355,26 +355,6 @@
       display: block;
     }
 
-    .logo-upload-btn {
-      position: absolute;
-      right: -3px;
-      bottom: -3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1.5px solid var(--bg-surface);
-      background: var(--bg-surface);
-      color: var(--brand-primary);
-      box-shadow: 0 2px 6px rgba(42, 33, 31, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    .logo-upload-btn:active { transform: scale(0.92); }
-
     .brand-title {
       margin: 0;
       font-size: 17px;
@@ -399,7 +379,24 @@
       max-width: 190px;
     }
 
-    /* Floating Pill Dock (Option 1 — Sliding Cream Pill + Outline/Filled Icons) */
+    /* Subtle bottom gradient scrim behind floating dock so text never clashes */
+    .bottom-dock-scrim {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(88px + env(safe-area-inset-bottom));
+      z-index: 75;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(244, 239, 234, 0.92) 0%, rgba(244, 239, 234, 0.45) 58%, rgba(244, 239, 234, 0) 100%);
+      transform: translateZ(0);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.dock-hidden .bottom-dock-scrim {
+      opacity: 0;
+    }
+
+    /* Floating Pill Dock (Option 1 — Sliding Cream Pill + Outline/Filled Icons + Auto-Hide) */
     .nav-tabs {
       position: fixed;
       bottom: calc(10px + env(safe-area-inset-bottom));
@@ -410,7 +407,14 @@
       display: flex;
       justify-content: center;
       pointer-events: none;
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      will-change: transform, opacity;
+    }
+    body.dock-hidden .nav-tabs {
+      transform: translate3d(0, calc(100% + 26px + env(safe-area-inset-bottom)), 0);
+      opacity: 0;
     }
 
     .nav-tabs-inner {
@@ -650,6 +654,11 @@
       opacity: 1;
       pointer-events: auto;
       transform: translate3d(0, 0, 0) scale(1);
+    }
+    body.dock-hidden .quick-add-fab.is-visible {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 24px, 0) scale(0.9);
     }
     .quick-add-fab.is-visible:active {
       transform: translate3d(0, 0, 0) scale(0.94);
@@ -2101,8 +2110,9 @@
        ========================================================= -->
   <div id="auth-gate" class="auth-gate">
     <div class="auth-card">
-      <div class="logo-circle" style="width: 68px; height: 68px; border-width: 3px;">
-        <span class="logo-circle-text" style="font-size: 26px;">TG</span>
+      <div class="logo-circle" style="width: 72px; height: 72px; border-width: 2.5px;">
+        <img src="./icon.jpg" alt="Two Girls Logo" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+        <span class="logo-circle-text hidden" style="font-size: 26px;">TG</span>
       </div>
       <div>
         <h2 style="margin: 0; font-size: 22px; font-weight: 700; color: var(--espresso-900);">Two Girls</h2>
@@ -2152,13 +2162,9 @@
           <div class="brand-group">
             <div class="logo-wrap">
               <div class="logo-circle" title="Two Girls (TG)">
-                <span id="header-logo-text" class="logo-circle-text">TG</span>
-                <img id="header-logo-img" class="hidden" src="" alt="Two Girls Logo" onerror="this.classList.add('hidden'); document.getElementById('header-logo-text').classList.remove('hidden');" />
+                <img id="header-logo-img" src="./icon.jpg" alt="Two Girls Logo" onerror="this.classList.add('hidden'); document.getElementById('header-logo-text').classList.remove('hidden');" />
+                <span id="header-logo-text" class="logo-circle-text hidden">TG</span>
               </div>
-              <button type="button" class="logo-upload-btn" onclick="triggerLogoUpload()" title="อัปโหลดรูปโลโก้ใส่ในวงกลม">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              </button>
-              <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
             </div>
             <div>
               <h1 class="brand-title">Two Girls</h1>
@@ -2423,7 +2429,7 @@
                   <h2 class="card-title">ตั้งค่า Artwork</h2>
                   <p class="card-sub">พรีวิวภาพจริงความละเอียดสูง (1600px)</p>
                 </div>
-                <button type="button" id="btn-reset-logo" class="btn btn-outline btn-sm hidden" style="padding: 3px 9px; font-size: 10.5px;" onclick="resetLogoToTG()">กลับเป็นโลโก้ TG</button>
+                
               </div>
 
               <div>
@@ -2558,6 +2564,7 @@
         </button>
       </div>
     </nav>
+    <div class="bottom-dock-scrim" aria-hidden="true"></div>
   </div>
 
   <!-- =========================================================
@@ -2798,7 +2805,6 @@
     const STORAGE_KEY = 'tg_finance_stable_v5';
     const SNAPSHOT_STORAGE_KEY = 'tg_finance_rolling_snapshot_v1';
     const BACKUP_DIRTY_KEY = 'tg_finance_backup_dirty_v1';
-    const LOGO_STORAGE_KEY = 'tg_finance_circle_logo_v5';
 
     // =========================================================
     // 1B. FIREBASE CLOUD CONFIG & 2-DEVICE ACTIVE SESSION GUARD
@@ -2858,9 +2864,7 @@
       expenseListExpanded: false,
       artworkTheme: 'signature',
       artworkLayout: 'summary',
-      logoSize: 'md',
-      customLogoUrl: null,
-      customLogoImg: null
+      logoSize: 'md'
     };
 
     let toastTimer = null;
@@ -3410,9 +3414,65 @@
       if (e.key === 'Escape') { closeHeaderMoreMenu(); closeQuickAddSheet(); }
     });
 
+    let lastScrollY = 0;
+    let dockScrollTicking = false;
+    let isDockHidden = false;
+    let ignoreScrollUntil = 0;
+
+    function setDockHidden(hidden) {
+      const next = Boolean(hidden);
+      if (isDockHidden === next) return;
+      isDockHidden = next;
+      document.body.classList.toggle('dock-hidden', next);
+    }
+
+    function revealDockTemporarily(holdMs = 0) {
+      setDockHidden(false);
+      if (holdMs > 0) {
+        ignoreScrollUntil = Date.now() + holdMs;
+      }
+      lastScrollY = Math.max(0, window.scrollY || 0);
+    }
+
     window.addEventListener('scroll', () => {
-      const hdr = document.querySelector('.header');
-      if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+      if (dockScrollTicking) return;
+      dockScrollTicking = true;
+      requestAnimationFrame(() => {
+        const y = Math.max(0, window.scrollY || 0);
+        const hdr = document.querySelector('.header');
+        if (hdr) hdr.classList.toggle('is-scrolled', y > 8);
+
+        if (Date.now() < ignoreScrollUntil) {
+          lastScrollY = y;
+          dockScrollTicking = false;
+          return;
+        }
+
+        const docHeight = Math.max(
+          document.documentElement ? document.documentElement.scrollHeight : 0,
+          document.body ? document.body.scrollHeight : 0
+        );
+        const nearTop = y <= 56;
+        const nearBottom = (y + window.innerHeight) >= (docHeight - 56);
+
+        if (nearTop || nearBottom) {
+          setDockHidden(false);
+          lastScrollY = y;
+          dockScrollTicking = false;
+          return;
+        }
+
+        const delta = y - lastScrollY;
+        if (delta > 14 && y > 96) {
+          setDockHidden(true);
+          lastScrollY = y;
+        } else if (delta < -12) {
+          setDockHidden(false);
+          lastScrollY = y;
+        }
+
+        dockScrollTicking = false;
+      });
     }, { passive: true });
 
     function initBackupIndicator() {
@@ -3426,69 +3486,25 @@
       state.months.sort((a, b) => a.id.localeCompare(b.id));
     }
 
-    function safeLoadLogo() {
+    let brandIconImg = null;
+    let brandIconLoaded = false;
+
+    function initBrandIcon() {
       try {
-        const saved = window.localStorage ? localStorage.getItem(LOGO_STORAGE_KEY) : null;
-        if (saved && saved.startsWith('data:image/')) {
-          setCustomLogoDataUrl(saved, false);
+        if (window.localStorage) {
+          localStorage.removeItem('tg_finance_circle_logo_v5');
         }
-      } catch (e) {}
-    }
-
-    function setCustomLogoDataUrl(dataUrl, persist = true) {
-      state.customLogoUrl = dataUrl;
-      const textEl = document.getElementById('header-logo-text');
-      const imgEl = document.getElementById('header-logo-img');
-      const resetBtn = document.getElementById('btn-reset-logo');
-
-      if (dataUrl) {
-        imgEl.src = dataUrl;
-        imgEl.classList.remove('hidden');
-        textEl.classList.add('hidden');
-        resetBtn.classList.remove('hidden');
-
-        const img = new Image();
-        img.onload = () => {
-          state.customLogoImg = img;
-          if (state.activeTab === 'artwork') renderArtworkCanvas();
-        };
-        img.src = dataUrl;
-
-        if (persist) {
-          try { localStorage.setItem(LOGO_STORAGE_KEY, dataUrl); } catch (e) {}
-        }
-      } else {
-        state.customLogoImg = null;
-        imgEl.src = '';
-        imgEl.classList.add('hidden');
-        textEl.classList.remove('hidden');
-        resetBtn.classList.add('hidden');
-        if (persist) {
-          try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
-        }
+      } catch (_) {}
+      const img = new Image();
+      img.onload = () => {
+        brandIconImg = img;
+        brandIconLoaded = true;
         if (state.activeTab === 'artwork') renderArtworkCanvas();
-      }
-    }
-
-    function triggerLogoUpload() {
-      document.getElementById('logo-file-input').click();
-    }
-
-    function handleLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        setCustomLogoDataUrl(e.target.result, true);
-        showToast('อัปเดตโลโก้วงกลมเรียบร้อยแล้ว');
       };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function resetLogoToTG() {
-      setCustomLogoDataUrl(null, true);
-      showToast('เปลี่ยนกลับเป็นโลโก้วงกลม TG แล้ว');
+      img.onerror = () => {
+        brandIconLoaded = false;
+      };
+      img.src = './icon.jpg';
     }
 
     // =========================================================
@@ -3564,6 +3580,7 @@
     }
 
     function openModal(id) {
+      revealDockTemporarily(200);
       document.getElementById(id).classList.remove('hidden');
     }
 
@@ -3697,6 +3714,7 @@
       if (tab === 'monthly') renderMonthlyView();
       if (tab === 'artwork') renderArtworkStudio();
 
+      revealDockTemporarily(360);
       if (outgoingEl && incomingEl) {
         outgoingEl.classList.remove('hidden');
         outgoingEl.style.top = `${nextScroll - prevScroll}px`;
@@ -3760,6 +3778,7 @@
     })();
 
     function openQuickAddSheet(mode = 'expense') {
+      revealDockTemporarily(200);
       switchQuickAddTab(mode);
       const sheet = document.getElementById('modal-quick-add');
       if (sheet) sheet.classList.add('is-open');
@@ -4544,13 +4563,12 @@
         ctx.strokeStyle = '#E8BBD0';
         ctx.stroke();
 
-        if (state.customLogoImg) {
+        if (brandIconLoaded && brandIconImg) {
           ctx.clip();
-          const img = state.customLogoImg;
-          const scale = Math.max((r * 2) / img.width, (r * 2) / img.height);
-          const dw = img.width * scale;
-          const dh = img.height * scale;
-          ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+          const scale = Math.max((r * 2) / brandIconImg.width, (r * 2) / brandIconImg.height);
+          const dw = brandIconImg.width * scale;
+          const dh = brandIconImg.height * scale;
+          ctx.drawImage(brandIconImg, cx - dw / 2, cy - dh / 2, dw, dh);
         } else {
           ctx.fillStyle = '#E8BBD0';
           ctx.font = `700 ${Math.round(r * 0.82)}px 'Playfair Display', Georgia, serif`;
@@ -5569,7 +5587,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       populateCategorySelects();
       safeLoadState();
-      safeLoadLogo();
+      initBrandIcon();
       initBackupIndicator();
       switchTab('overview');
       initFirebaseCloud();
