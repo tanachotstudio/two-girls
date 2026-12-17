@@ -1,7 +1,7 @@
 'use strict';
 
 // เปลี่ยนชื่อ CACHE_NAME ทุกครั้งที่อัปเดตไฟล์แอป เพื่อบังคับให้เบราว์เซอร์ดึงเวอร์ชันใหม่
-const CACHE_NAME = 'two-girls-pwa-v9';
+const CACHE_NAME = 'two-girls-pwa-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
