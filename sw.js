@@ -1,7 +1,7 @@
 'use strict';
 
 // เปลี่ยนชื่อ CACHE_NAME ทุกครั้งที่อัปเดตไฟล์แอป เพื่อบังคับให้เบราว์เซอร์ดึงเวอร์ชันใหม่
-const CACHE_NAME = 'two-girls-pwa-v7';
+const CACHE_NAME = 'two-girls-pwa-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,15 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.all(
+        CORE_ASSETS.map(url =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then(res => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => {})
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -33,8 +41,13 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  const isHtmlNav = req.mode === 'navigate' || req.url.endsWith('/index.html');
+  const fetchPromise = isHtmlNav
+    ? fetch(req, { cache: 'no-store' })
+    : fetch(req);
+
   event.respondWith(
-    fetch(req)
+    fetchPromise
       .then(res => {
         if (res && res.status === 200) {
           const copy = res.clone();
@@ -42,6 +55,6 @@ self.addEventListener('fetch', event => {
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(req).then(cached => cached || (isHtmlNav ? caches.match('./index.html') : undefined)))
   );
 });
