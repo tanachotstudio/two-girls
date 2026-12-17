@@ -1,7 +1,7 @@
 'use strict';
 
 // เปลี่ยนชื่อ CACHE_NAME ทุกครั้งที่อัปเดตไฟล์แอป เพื่อบังคับให้เบราว์เซอร์ดึงเวอร์ชันใหม่
-const CACHE_NAME = 'two-girls-pwa-v8';
+const CACHE_NAME = 'two-girls-pwa-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', event => {
 
   const isHtmlNav = req.mode === 'navigate' || req.url.endsWith('/index.html');
   const fetchPromise = isHtmlNav
-    ? fetch(req, { cache: 'no-store' })
+    ? fetch(req.url, { cache: 'no-store' })
     : fetch(req);
 
   event.respondWith(
