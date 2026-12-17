@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#F4EFEA" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -125,6 +125,7 @@
       padding: 0;
       background-color: var(--bg-canvas);
       -webkit-text-size-adjust: 100%;
+      touch-action: pan-x pan-y;
     }
 
     body {
@@ -136,6 +137,7 @@
       font-size: 14.5px;
       line-height: 1.5;
       overflow-x: clip;
+      touch-action: pan-x pan-y;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -1874,7 +1876,30 @@
       background: var(--bg-surface);
     }
     #artwork-canvas { display: block; width: 100%; height: auto; }
-    .artwork-actions-bar { width: 100%; max-width: 780px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; padding-top: 4px; }
+    .artwork-actions-bar {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .artwork-actions-bar .btn {
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      gap: 6px;
+    }
+    .artwork-actions-bar .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .artwork-actions-bar .btn.is-busy {
+      opacity: 0.72;
+      pointer-events: none;
+    }
 
     /* =========================================================
        8. MODALS, TOAST, FOOTER & AUTH GATE
@@ -2093,7 +2118,8 @@
       .input, .select, .textarea { font-size: 16px; }
       .bank-amount-input { font-size: 15px; }
       .preview-stage { padding: 14px; }
-      .artwork-actions-bar { grid-template-columns: 1fr; }
+      .artwork-actions-bar { grid-template-columns: 1.15fr 1fr; gap: 8px; }
+      .artwork-actions-bar .btn { min-height: 42px; padding: 0 12px; font-size: 13px; }
       .ledger-item-actions { width: 100%; justify-content: flex-end; padding-top: 8px; border-top: 1px dashed var(--border-default); }
     }
 
@@ -2508,11 +2534,14 @@
                 <canvas id="artwork-canvas" width="1600" height="1800"></canvas>
               </div>
               <div class="artwork-actions-bar">
-                <button type="button" class="btn btn-primary" onclick="shareArtworkImage()">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                  แชร์รูปภาพ (LINE / มือถือ)
+                <button type="button" id="btn-share-artwork-img" class="btn btn-primary" onclick="shareArtworkImage()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                  <span class="btn-label">แชร์รูปภาพ</span>
                 </button>
-                <button type="button" class="btn btn-outline" onclick="downloadArtworkPDF()">บันทึก PDF</button>
+                <button type="button" id="btn-save-artwork-pdf" class="btn btn-outline" onclick="downloadArtworkPDF()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                  <span class="btn-label">บันทึก PDF</span>
+                </button>
               </div>
             </div>
           </div>
@@ -4959,50 +4988,207 @@
       }
     }
 
-    function shareArtworkImage() {
-      renderArtworkCanvas();
-      const canvas = document.getElementById('artwork-canvas');
-      const month = getSelectedMonth();
-      const fileName = getArtworkFileName('jpg');
-      const shareTitle = month ? `สรุปยอด Two Girls — ${month.label}` : 'สรุปยอด Two Girls';
-      const st = month ? calcStats(month) : null;
-      const summaryText = st
-        ? `${shareTitle}\nรายรับ: ${fmtTHB(st.totalIncome)}\nรายจ่าย: ${fmtTHB(st.totalExpense)}\nกำไรสุทธิ: ${st.netProfit >= 0 ? '+' : ''}${fmtTHB(st.netProfit)}`
-        : shareTitle;
-
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = summaryText;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch (e) {}
-
-      canvas.toBlob(async blob => {
-        if (!blob) {
-          downloadArtworkImage('jpg');
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        link.rel = 'noopener';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast('ดาวน์โหลดรูป JPG และก๊อปข้อความสรุปไว้ให้แล้ว');
-      }, 'image/jpeg', 0.92);
+    function canvasToJpegBytes(canvas, quality = 0.92) {
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const commaIdx = dataUrl.indexOf(',');
+      const b64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+      const binStr = atob(b64);
+      const len = binStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binStr.charCodeAt(i);
+      }
+      return bytes;
     }
 
-    async function downloadArtworkPDF() {
-      renderArtworkCanvas();
-      showToast('เปิดหน้าต่างพิมพ์เพื่อบันทึกเป็น PDF');
-      window.print();
+    // Build a spec-compliant, single-page edge-to-edge PDF 1.4 directly from JPEG bytes (100% offline & synchronous)
+    function buildSinglePageImagePDF(jpegBytes, imgW, imgH) {
+      const pageW = 595.28;
+      const pageH = Number((pageW * (imgH / imgW)).toFixed(2));
+      const pw = pageW.toFixed(2);
+      const ph = pageH.toFixed(2);
+
+      const chunks = [];
+      const offsets = [0];
+      let bytePos = 0;
+
+      const pushAscii = str => {
+        const arr = new Uint8Array(str.length);
+        for (let i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xff;
+        chunks.push(arr);
+        bytePos += arr.length;
+      };
+      const pushBytes = arr => {
+        chunks.push(arr);
+        bytePos += arr.length;
+      };
+
+      // PDF header + binary marker
+      pushBytes(new Uint8Array([
+        0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a,
+        0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a
+      ]));
+
+      // 1: Catalog
+      offsets.push(bytePos);
+      pushAscii('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      // 2: Pages
+      offsets.push(bytePos);
+      pushAscii('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      // 3: Single Page sized cleanly to the Artwork aspect ratio
+      offsets.push(bytePos);
+      pushAscii(
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] ` +
+        `/Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`
+      );
+
+      // 4: Embedded JPEG Image XObject
+      offsets.push(bytePos);
+      pushAscii(
+        `4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} ` +
+        `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+      );
+      pushBytes(jpegBytes);
+      pushAscii('\nendstream\nendobj\n');
+
+      // 5: Page Drawing Content Stream
+      const drawCmd = `q\n${pw} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ\n`;
+      offsets.push(bytePos);
+      pushAscii(`5 0 obj\n<< /Length ${drawCmd.length} >>\nstream\n${drawCmd}endstream\nendobj\n`);
+
+      // Cross-reference table
+      const xrefOffset = bytePos;
+      pushAscii(`xref\n0 ${offsets.length}\n`);
+      pushAscii('0000000000 65535 f \n');
+      for (let i = 1; i < offsets.length; i++) {
+        pushAscii(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+
+      pushAscii(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      const merged = new Uint8Array(bytePos);
+      let cursor = 0;
+      for (const c of chunks) {
+        merged.set(c, cursor);
+        cursor += c.length;
+      }
+      return merged;
+    }
+
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    function setArtworkButtonBusy(btnId, isBusy, busyLabel) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      const labelEl = btn.querySelector('.btn-label');
+      if (isBusy) {
+        if (labelEl && !btn.dataset.origLabel) btn.dataset.origLabel = labelEl.textContent;
+        if (labelEl && busyLabel) labelEl.textContent = busyLabel;
+        btn.classList.add('is-busy');
+        btn.disabled = true;
+      } else {
+        if (labelEl && btn.dataset.origLabel) labelEl.textContent = btn.dataset.origLabel;
+        btn.classList.remove('is-busy');
+        btn.disabled = false;
+      }
+    }
+
+    function canNativeShareFile(file) {
+      try {
+        return (
+          typeof navigator !== 'undefined' &&
+          typeof navigator.share === 'function' &&
+          typeof navigator.canShare === 'function' &&
+          navigator.canShare({ files: [file] })
+        );
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function shareArtworkImage() {
+      const btnId = 'btn-share-artwork-img';
+      setArtworkButtonBusy(btnId, true, 'กำลังเตรียมรูป...');
+      try {
+        renderArtworkCanvas();
+        const canvas = document.getElementById('artwork-canvas');
+        const month = getSelectedMonth();
+        const fileName = getArtworkFileName('jpg');
+        const shareTitle = month ? `สรุปยอด Two Girls — ${month.label}` : 'สรุปยอด Two Girls';
+        const jpegBytes = canvasToJpegBytes(canvas, 0.92);
+        const imgFile = new File([jpegBytes], fileName, { type: 'image/jpeg' });
+
+        if (canNativeShareFile(imgFile)) {
+          // Call navigator.share synchronously within click gesture for iOS Safari / PWA
+          navigator.share({ files: [imgFile], title: shareTitle })
+            .then(() => {
+              setArtworkButtonBusy(btnId, false);
+            })
+            .catch(err => {
+              setArtworkButtonBusy(btnId, false);
+              if (err && err.name === 'AbortError') return;
+              triggerBlobDownload(imgFile, fileName);
+              showToast('ดาวน์โหลดรูป JPG สำเร็จ');
+            });
+          return;
+        }
+
+        triggerBlobDownload(imgFile, fileName);
+        showToast('ดาวน์โหลดรูป JPG สำเร็จ');
+        setArtworkButtonBusy(btnId, false);
+      } catch (err) {
+        setArtworkButtonBusy(btnId, false);
+        showToast('ไม่สามารถสร้างรูปภาพได้ กรุณาลองใหม่');
+      }
+    }
+
+    function downloadArtworkPDF() {
+      const btnId = 'btn-save-artwork-pdf';
+      setArtworkButtonBusy(btnId, true, 'กำลังสร้าง PDF...');
+      try {
+        renderArtworkCanvas();
+        const canvas = document.getElementById('artwork-canvas');
+        const month = getSelectedMonth();
+        const fileName = getArtworkFileName('pdf');
+        const shareTitle = month ? `สรุปยอด Two Girls — ${month.label}` : 'สรุปยอด Two Girls';
+        const jpegBytes = canvasToJpegBytes(canvas, 0.92);
+        const pdfBytes = buildSinglePageImagePDF(jpegBytes, canvas.width, canvas.height);
+        const pdfFile = new File([pdfBytes], fileName, { type: 'application/pdf' });
+
+        if (canNativeShareFile(pdfFile)) {
+          // Open native iOS / mobile Share Sheet so user can Save to Files or send to LINE directly
+          navigator.share({ files: [pdfFile], title: shareTitle })
+            .then(() => {
+              setArtworkButtonBusy(btnId, false);
+            })
+            .catch(err => {
+              setArtworkButtonBusy(btnId, false);
+              if (err && err.name === 'AbortError') return;
+              triggerBlobDownload(pdfFile, fileName);
+              showToast('บันทึกไฟล์ PDF เรียบร้อยแล้ว');
+            });
+          return;
+        }
+
+        triggerBlobDownload(pdfFile, fileName);
+        showToast('บันทึกไฟล์ PDF เรียบร้อยแล้ว');
+        setArtworkButtonBusy(btnId, false);
+      } catch (err) {
+        setArtworkButtonBusy(btnId, false);
+        showToast('ไม่สามารถสร้างไฟล์ PDF ได้ กรุณาลองใหม่');
+      }
     }
 
     // =========================================================
@@ -5584,7 +5770,49 @@
       if (editSel) editSel.innerHTML = opts;
     }
 
+    function initZoomLock() {
+      // Prevent iOS Safari / PWA pinch-to-zoom gestures
+      const blockGesture = e => { e.preventDefault(); };
+      document.addEventListener('gesturestart', blockGesture, { passive: false });
+      document.addEventListener('gesturechange', blockGesture, { passive: false });
+      document.addEventListener('gestureend', blockGesture, { passive: false });
+
+      document.addEventListener('touchmove', e => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Prevent accidental double-tap zoom on non-interactive surfaces while keeping inputs/buttons snappy
+      let lastTapTime = 0;
+      let lastTapX = 0;
+      let lastTapY = 0;
+      const INTERACTIVE_SEL = 'input, textarea, select, button, a, label, [contenteditable="true"]';
+
+      document.addEventListener('touchend', e => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const target = e.target;
+        if (target && target.closest && target.closest(INTERACTIVE_SEL)) {
+          lastTapTime = 0;
+          return;
+        }
+        const now = Date.now();
+        const t = e.changedTouches[0];
+        const dt = now - lastTapTime;
+        const dist = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY);
+        if (dt > 0 && dt < 300 && dist < 36) {
+          e.preventDefault();
+          lastTapTime = 0;
+        } else {
+          lastTapTime = now;
+          lastTapX = t.clientX;
+          lastTapY = t.clientY;
+        }
+      }, { passive: false });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      initZoomLock();
       populateCategorySelects();
       safeLoadState();
       initBrandIcon();
