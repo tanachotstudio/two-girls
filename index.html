@@ -140,7 +140,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Smooth tab enter transition (GPU-composited transform + opacity) */
+    /* Smooth directional page transitions (Facebook / Instagram style) */
     @keyframes tabEnter {
       from {
         opacity: 0;
@@ -152,9 +152,93 @@
       }
     }
 
+    @keyframes slideInFromRight {
+      from {
+        opacity: 0.3;
+        transform: translate3d(52%, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes slideOutToLeft {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        opacity: 0;
+        transform: translate3d(-26%, 0, 0);
+      }
+    }
+
+    @keyframes slideInFromLeft {
+      from {
+        opacity: 0.3;
+        transform: translate3d(-52%, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes slideOutToRight {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        opacity: 0;
+        transform: translate3d(26%, 0, 0);
+      }
+    }
+
+    @keyframes navIconPop {
+      0%   { transform: scale(0.84); }
+      45%  { transform: scale(1.16); }
+      75%  { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
     .tab-animate {
       animation: tabEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    .tab-stage {
+      position: relative;
+      overflow-x: clip;
+      width: 100%;
+      min-height: 55vh;
+    }
+
+    .tab-pane {
+      width: 100%;
+    }
+
+    .tab-pane.is-leaving {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    .tab-pane.is-entering {
+      position: relative;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    .slide-in-right  { animation: slideInFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide-out-left  { animation: slideOutToLeft   0.30s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide-in-left   { animation: slideInFromLeft  0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide-out-right { animation: slideOutToRight  0.30s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     @keyframes modalPop {
       from {
@@ -196,7 +280,7 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 18px);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
 
     /* Solid GPU-friendly sticky header (zero blur lag on iOS scroll) */
@@ -315,62 +399,132 @@
       max-width: 190px;
     }
 
-    /* Fixed Bottom Navigation Bar (Mockup Signature #2A211F Active Pill) */
+    /* Floating Pill Dock (Option 1 — Sliding Cream Pill + Outline/Filled Icons) */
     .nav-tabs {
       position: fixed;
-      bottom: 0;
+      bottom: calc(10px + env(safe-area-inset-bottom));
       left: 0;
       right: 0;
       z-index: 85;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border-default);
-      box-shadow: var(--shadow-nav);
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      padding: 0 18px;
       display: flex;
       justify-content: center;
+      pointer-events: none;
       transform: translateZ(0);
     }
 
     .nav-tabs-inner {
+      pointer-events: auto;
+      position: relative;
       width: 100%;
-      max-width: 520px;
+      max-width: 400px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      padding: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #EAE3DC;
+      box-shadow: 0 10px 30px rgba(42, 33, 31, 0.11), 0 2px 8px rgba(42, 33, 31, 0.05);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .nav-active-pill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 3);
+      border-radius: 9999px;
+      background: #F4EFEA;
+      border: 1px solid rgba(42, 33, 31, 0.045);
+      transform: translate3d(calc(var(--active-idx, 0) * 100%), 0, 0);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .nav-tab-btn {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      min-height: 50px;
+      gap: 2px;
+      height: 50px;
       border: none;
       background: transparent;
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 16px;
+      color: #8F857F;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 4px 6px;
+      border-radius: 9999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, transform 0.12s ease;
+      transition: color 0.22s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nav-tab-btn svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-    }
-    .nav-tab-btn:active { transform: scale(0.95); }
+    .nav-tab-btn:active { transform: scale(0.92); }
+    .nav-tab-btn:active .nav-icon-wrap { transform: scale(0.86); }
 
     .nav-tab-btn.active,
     #tab-btn-overview.active,
     #tab-btn-monthly.active,
     #tab-btn-artwork.active {
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(42, 33, 31, 0.20);
+      background: transparent;
+      color: var(--brand-primary);
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .nav-tab-label-en {
+      font-size: 10.5px;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-icon-wrap {
+      position: relative;
+      width: 21px;
+      height: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+    .nav-icon-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 21px;
+      height: 21px;
+      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .nav-icon-wrap .icon-outline {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .nav-icon-wrap .icon-filled {
+      opacity: 0;
+      transform: scale(0.72);
+    }
+    .nav-tab-btn.active .icon-outline {
+      opacity: 0;
+      transform: scale(0.72);
+    }
+    .nav-tab-btn.active .icon-filled {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .nav-tab-btn.is-popping .nav-icon-wrap {
+      animation: navIconPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (min-width: 769px) {
+      .nav-tabs {
+        bottom: 18px;
+      }
     }
 
     .header-actions {
@@ -471,27 +625,43 @@
     /* Floating Action Button (+ เพิ่มรายการ) on Monthly Tab */
     .quick-add-fab {
       position: fixed;
-      right: 16px;
-      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 18px);
+      right: 18px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
       z-index: 80;
-      height: 52px;
+      height: 50px;
       padding: 0 20px;
       border-radius: 9999px;
       border: none;
       background: var(--brand-primary);
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: var(--shadow-fab);
       cursor: pointer;
-      transform: translateZ(0);
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 14px, 0) scale(0.9);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
     }
-    .quick-add-fab:active { transform: scale(0.95) translateZ(0); }
+    .quick-add-fab.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .quick-add-fab.is-visible:active {
+      transform: translate3d(0, 0, 0) scale(0.94);
+    }
     .quick-add-fab svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    @media (min-width: 769px) {
+      .quick-add-fab {
+        bottom: 92px;
+        right: 24px;
+      }
+    }
 
     /* =========================================================
        3. BUTTONS, INPUTS, CARDS & BADGES (48px ALIGNED SYSTEM)
@@ -1753,7 +1923,8 @@
       position: fixed;
       left: 50%;
       transform: translateX(-50%);
-      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 80px);
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transition: bottom 0.25s ease;
       z-index: 130;
       background: var(--brand-primary);
       color: #FFFFFF;
@@ -1767,6 +1938,35 @@
       white-space: nowrap;
       box-shadow: var(--shadow-lg);
       animation: modalPop 0.18s ease both;
+    }
+
+    body.on-monthly-tab .toast {
+      bottom: calc(144px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 769px) {
+      .toast,
+      body.on-monthly-tab .toast {
+        bottom: 94px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-active-pill,
+      .nav-tab-btn,
+      .nav-icon-wrap svg,
+      .quick-add-fab,
+      .sheet-panel,
+      .sheet-backdrop {
+        transition-duration: 0.01ms !important;
+      }
+      .slide-in-right,
+      .slide-out-left,
+      .slide-in-left,
+      .slide-out-right,
+      .nav-tab-btn.is-popping .nav-icon-wrap,
+      .tab-animate {
+        animation: none !important;
+      }
     }
 
     .footer {
@@ -2026,11 +2226,12 @@
          ======================================================= -->
     <main class="main-content">
       <div class="container">
+        <div id="tab-stage" class="tab-stage">
 
         <!-- =====================================================
              TAB 1: OVERVIEW DASHBOARD (ภาพรวมทุกเดือน)
              ===================================================== -->
-        <section id="view-overview" class="section-stack">
+        <section id="view-overview" class="section-stack tab-pane">
           <div id="overview-year-pills" class="overview-year-bar" role="tablist" aria-label="เลือกปี"></div>
           <div id="overview-kpi-grid" class="kpi-grid-4"></div>
 
@@ -2094,7 +2295,7 @@
         <!-- =====================================================
              TAB 2: MONTHLY LEDGER (บันทึกรายเดือน)
              ===================================================== -->
-        <section id="view-monthly" class="section-stack hidden">
+        <section id="view-monthly" class="section-stack tab-pane hidden">
           <div class="card monthly-toolbar">
             <div class="monthly-toolbar-left">
               <label for="monthly-select" style="font-size: 13px; font-weight: 600; color: var(--espresso-800); white-space: nowrap;">เดือน:</label>
@@ -2214,7 +2415,7 @@
         <!-- =====================================================
              TAB 3: ARTWORK EXPORT STUDIO (สร้าง Artwork สรุปผล)
              ===================================================== -->
-        <section id="view-artwork" class="hidden">
+        <section id="view-artwork" class="tab-pane hidden">
           <div class="artwork-grid">
             <div class="card studio-controls">
               <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
@@ -2311,6 +2512,7 @@
           </div>
         </section>
 
+        </div>
       </div>
     </main>
 
@@ -2325,21 +2527,34 @@
     </footer>
 
     <!-- =======================================================
-         BOTTOM NAVIGATION BAR (3 MAIN TABS)
+         FLOATING PILL DOCK (OPTION 1 — SLIDING INDICATOR + DUAL ICONS)
          ======================================================= -->
     <nav class="nav-tabs" aria-label="เมนูหลัก">
-      <div class="nav-tabs-inner">
-        <button type="button" id="tab-btn-overview" class="nav-tab-btn active" onclick="switchTab('overview')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          ภาพรวม
+      <div class="nav-tabs-inner" id="nav-tabs-inner" style="--active-idx: 0;">
+        <div class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></div>
+
+        <button type="button" id="tab-btn-overview" class="nav-tab-btn active" onclick="onNavTabClick('overview')" aria-current="page">
+          <span class="nav-icon-wrap" aria-hidden="true">
+            <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/></svg>
+            <svg class="icon-filled" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2.1"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2.1"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2.1"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2.1"/></svg>
+          </span>
+          <span>ภาพรวม</span>
         </button>
-        <button type="button" id="tab-btn-monthly" class="nav-tab-btn" onclick="switchTab('monthly')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          รายเดือน
+
+        <button type="button" id="tab-btn-monthly" class="nav-tab-btn" onclick="onNavTabClick('monthly')">
+          <span class="nav-icon-wrap" aria-hidden="true">
+            <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><polyline points="14 2.5 14 8 19.5 8"/><line x1="8.5" y1="13" x2="15.5" y2="13"/><line x1="8.5" y1="17" x2="13.5" y2="17"/></svg>
+            <svg class="icon-filled" viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 2.5H6.8A2.3 2.3 0 0 0 4.5 4.8v14.4a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3V7.8L14.2 2.5ZM14 8.2V4.1l4.1 4.1H14ZM9 12.2h6a.9.9 0 1 1 0 1.8H9a.9.9 0 1 1 0-1.8Zm0 3.7h4a.9.9 0 1 1 0 1.8H9a.9.9 0 1 1 0-1.8Z"/></svg>
+          </span>
+          <span>รายเดือน</span>
         </button>
-        <button type="button" id="tab-btn-artwork" class="nav-tab-btn" onclick="switchTab('artwork')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Artwork
+
+        <button type="button" id="tab-btn-artwork" class="nav-tab-btn" onclick="onNavTabClick('artwork')">
+          <span class="nav-icon-wrap" aria-hidden="true">
+            <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="3"/><circle cx="8.8" cy="9" r="1.6"/><path d="m20.5 15.8-4.6-4.6a1.4 1.4 0 0 0-2 0L6.8 18.3"/></svg>
+            <svg class="icon-filled" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3.5H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-11a3 3 0 0 0-3-3ZM8.8 7.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Zm9.7 10.7H6.2l5.9-5.9a1.1 1.1 0 0 1 1.56 0l4.84 4.84Z"/></svg>
+          </span>
+          <span class="nav-tab-label-en">Artwork</span>
         </button>
       </div>
     </nav>
@@ -2348,7 +2563,7 @@
   <!-- =========================================================
        FLOATING ACTION BUTTON (MONTHLY TAB ONLY)
        ========================================================= -->
-  <button type="button" id="quick-add-fab" class="quick-add-fab hidden" onclick="openQuickAddSheet('expense')" aria-label="เพิ่มรายการใหม่">
+  <button type="button" id="quick-add-fab" class="quick-add-fab" onclick="openQuickAddSheet('expense')" aria-label="เพิ่มรายการใหม่">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     <span>เพิ่มรายการ</span>
   </button>
@@ -3370,41 +3585,179 @@
     }
 
     // =========================================================
-    // 4. NAVIGATION
+    // 4. NAVIGATION (FLOATING PILL DOCK + FB/IG SLIDE TRANSITIONS)
     // =========================================================
-    function switchTab(tab) {
-      const prevTab = state.activeTab;
-      state.activeTab = tab;
-      ['overview', 'monthly', 'artwork'].forEach(t => {
+    const TAB_ORDER = ['overview', 'monthly', 'artwork'];
+    const tabScrollY = { overview: 0, monthly: 0, artwork: 0 };
+    let tabTransitionTimer = null;
+    let hasInitializedTab = false;
+
+    function updateNavIndicator(tab) {
+      const idx = Math.max(0, TAB_ORDER.indexOf(tab));
+      const inner = document.getElementById('nav-tabs-inner');
+      if (inner) inner.style.setProperty('--active-idx', String(idx));
+      TAB_ORDER.forEach(t => {
         const btn = document.getElementById(`tab-btn-${t}`);
-        const view = document.getElementById(`view-${t}`);
-        if (t === tab) {
-          if (btn) btn.classList.add('active');
-          if (view) {
-            view.classList.remove('hidden');
-            if (prevTab !== tab) {
-              view.classList.remove('tab-animate');
-              void view.offsetWidth;
-              view.classList.add('tab-animate');
-            }
-          }
-        } else {
-          if (btn) btn.classList.remove('active');
-          if (view) view.classList.add('hidden');
-        }
+        if (!btn) return;
+        const isActive = t === tab;
+        btn.classList.toggle('active', isActive);
+        if (isActive) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
       });
+    }
 
-      const fab = document.getElementById('quick-add-fab');
-      if (fab) fab.classList.toggle('hidden', tab !== 'monthly');
+    function replayNavIconPop(tab) {
+      const btn = document.getElementById(`tab-btn-${tab}`);
+      if (!btn) return;
+      btn.classList.remove('is-popping');
+      void btn.offsetWidth;
+      btn.classList.add('is-popping');
+      clearTimeout(btn._popTimer);
+      btn._popTimer = setTimeout(() => btn.classList.remove('is-popping'), 420);
+    }
 
-      if (prevTab !== tab) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+    function clearTabTransitionClasses() {
+      if (tabTransitionTimer) {
+        clearTimeout(tabTransitionTimer);
+        tabTransitionTimer = null;
+      }
+      TAB_ORDER.forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (!el) return;
+        el.classList.remove('is-leaving', 'is-entering', 'slide-in-right', 'slide-out-left', 'slide-in-left', 'slide-out-right', 'tab-animate');
+        el.style.top = '';
+      });
+    }
+
+    function onNavTabClick(tab) {
+      if (tab === state.activeTab) {
+        replayNavIconPop(tab);
+        tabScrollY[tab] = 0;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      switchTab(tab, { animate: true });
+    }
+
+    function switchTab(tab, opts = {}) {
+      const prevTab = state.activeTab;
+      const isChanging = prevTab !== tab;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const shouldAnimate = hasInitializedTab && isChanging && opts.animate !== false && !reducedMotion;
+
+      if (isChanging && hasInitializedTab) {
+        tabScrollY[prevTab] = window.scrollY;
+      }
+      if (opts.resetScroll) {
+        tabScrollY[tab] = 0;
       }
 
+      state.activeTab = tab;
+      updateNavIndicator(tab);
+
+      const fab = document.getElementById('quick-add-fab');
+      if (fab) fab.classList.toggle('is-visible', tab === 'monthly');
+      document.body.classList.toggle('on-monthly-tab', tab === 'monthly');
+
+      if (!shouldAnimate) {
+        clearTabTransitionClasses();
+        TAB_ORDER.forEach(t => {
+          const view = document.getElementById(`view-${t}`);
+          if (view) view.classList.toggle('hidden', t !== tab);
+        });
+        if (tab === 'overview') renderOverview();
+        if (tab === 'monthly') renderMonthlyView();
+        if (tab === 'artwork') renderArtworkStudio();
+        if (isChanging && hasInitializedTab) {
+          const nextScroll = opts.resetScroll ? 0 : (tabScrollY[tab] || 0);
+          window.scrollTo({ top: nextScroll, behavior: 'instant' });
+          replayNavIconPop(tab);
+        }
+        hasInitializedTab = true;
+        return;
+      }
+
+      // Clean any in-flight slide before starting a fresh directional slide
+      clearTabTransitionClasses();
+      const prevScroll = tabScrollY[prevTab] || 0;
+      const nextScroll = opts.resetScroll ? 0 : (tabScrollY[tab] || 0);
+      const isForward = TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(prevTab);
+
+      const outgoingEl = document.getElementById(`view-${prevTab}`);
+      const incomingEl = document.getElementById(`view-${tab}`);
+
+      TAB_ORDER.forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (!el) return;
+        if (t !== tab && t !== prevTab) el.classList.add('hidden');
+      });
+
+      if (incomingEl) incomingEl.classList.remove('hidden');
       if (tab === 'overview') renderOverview();
       if (tab === 'monthly') renderMonthlyView();
       if (tab === 'artwork') renderArtworkStudio();
+
+      if (outgoingEl && incomingEl) {
+        outgoingEl.classList.remove('hidden');
+        outgoingEl.style.top = `${nextScroll - prevScroll}px`;
+        outgoingEl.classList.add('is-leaving', isForward ? 'slide-out-left' : 'slide-out-right');
+        incomingEl.classList.add('is-entering', isForward ? 'slide-in-right' : 'slide-in-left');
+      }
+
+      window.scrollTo({ top: nextScroll, behavior: 'instant' });
+      replayNavIconPop(tab);
+
+      tabTransitionTimer = setTimeout(() => {
+        if (outgoingEl && state.activeTab !== prevTab) {
+          outgoingEl.classList.add('hidden');
+        }
+        clearTabTransitionClasses();
+      }, 360);
     }
+
+    // Passive horizontal swipe between tabs (zero impact on vertical iOS scroll)
+    (function setupTabSwipe() {
+      let startX = 0, startY = 0, startTime = 0, tracking = false;
+      const BLOCK_SEL = 'input, select, textarea, button, label, canvas, .overview-year-bar, .expense-filter-strip, .table-wrap, #svg-monthly-chart, .more-menu-dropdown, .sheet-panel, .modal-box, .auth-gate';
+
+      function isAnyOverlayOpen() {
+        const sheet = document.getElementById('modal-quick-add');
+        if (sheet && sheet.classList.contains('is-open')) return true;
+        const gate = document.getElementById('auth-gate');
+        if (gate && !gate.classList.contains('hidden')) return true;
+        return Boolean(document.querySelector('.modal-backdrop:not(.hidden)'));
+      }
+
+      document.addEventListener('touchstart', e => {
+        tracking = false;
+        if (!e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        if (t.clientX < 28 || t.clientX > window.innerWidth - 28) return;
+        if (isAnyOverlayOpen()) return;
+        if (e.target && e.target.closest && e.target.closest(BLOCK_SEL)) return;
+        const stage = document.getElementById('tab-stage');
+        if (!stage || !stage.contains(e.target)) return;
+        startX = t.clientX;
+        startY = t.clientY;
+        startTime = Date.now();
+        tracking = true;
+      }, { passive: true });
+
+      document.addEventListener('touchend', e => {
+        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+        tracking = false;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        const dt = Date.now() - startTime;
+        if (dt > 520 || Math.abs(dx) < 75 || Math.abs(dx) < Math.abs(dy) * 2.2) return;
+        const curIdx = TAB_ORDER.indexOf(state.activeTab);
+        const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
+        if (nextIdx >= 0 && nextIdx < TAB_ORDER.length) {
+          switchTab(TAB_ORDER[nextIdx], { animate: true });
+        }
+      }, { passive: true });
+    })();
 
     function openQuickAddSheet(mode = 'expense') {
       switchQuickAddTab(mode);
@@ -3439,16 +3792,16 @@
       state.selectedMonthId = monthId;
       state.categoryFilter = 'ทั้งหมด';
       document.getElementById('expense-search-input').value = '';
-      switchTab('monthly');
+      switchTab('monthly', { animate: true, resetScroll: true });
     }
 
     function openArtworkForMonth(monthId) {
       state.selectedMonthId = monthId;
-      switchTab('artwork');
+      switchTab('artwork', { animate: true, resetScroll: true });
     }
 
     function openArtworkForCurrentMonth() {
-      switchTab('artwork');
+      switchTab('artwork', { animate: true, resetScroll: true });
     }
 
     // =========================================================
@@ -4683,7 +5036,7 @@
       state.selectedMonthId = id;
       safeSaveState(`เพิ่มเดือน ${newMonth.label} แล้ว`);
       closeModal('modal-add-month');
-      switchTab('monthly');
+      switchTab('monthly', { animate: true, resetScroll: true });
     }
 
     function confirmDeleteMonth(monthId) {
